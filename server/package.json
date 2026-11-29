@@ -11,6 +11,7 @@
   "type": "module",
   "main": "src/server.ts",
   "scripts": {
+    "build:docker": "tsup src/server.ts --format esm --target node20 --clean",
     "build": "tsc && tsc-alias",
     "run": "npx tsx",
     "start": "npx tsx src/server.ts",
@@ -47,6 +48,7 @@
     "supertest": "^7.2.2",
     "ts-node": "^10.9.2",
     "tsc-alias": "^1.9.10",
+    "tsup": "^8.5.1",
     "tsx": "^4.23.12",
     "typescript": "^7.0.2",
     "vitest": "^4.1.11"

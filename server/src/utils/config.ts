@@ -6,6 +6,7 @@ dotenv.config()
 
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+  TRUST_PROXY: z.coerce.number().int().min(0).default(1),
   PORT: z.coerce.number().int().positive().default(3000),
   LOG_LEVEL: z.enum(['error', 'warn', 'info', 'http', 'debug']).default('info'),
 
@@ -48,6 +49,7 @@ const env = parsed.data
 
 export const config = {
   nodeEnv: env.NODE_ENV,
+  trustProxy: env.TRUST_PROXY,
   port: env.PORT,
   logLevel: env.LOG_LEVEL,
   mongo_uri: env.MONGO_URI,
