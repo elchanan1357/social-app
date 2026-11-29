@@ -14,12 +14,14 @@ const corsOptions = {
     allowedHeaders: ['Content-Type', 'Authorization'],
 };
 
+app.set('trust proxy', config.trustProxy);
 app.use(express.json());
 app.use(cookieParser());
-
-app.set('trust proxy', 1)
 app.use(cors(corsOptions))
 
+app.get('/api/health', (_req, res) => {
+    res.status(200).json({ status: 'ok' });
+});
 
 app.use("/api/auth", authRoutes)
 app.use('/api/posts', postRoutes);
